@@ -1,17 +1,41 @@
-#include <stdio.h>
+#include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <stdio.h>
+
+void framebuffer_size_callback(GLFWwindow* window, int width, int height){
+    glViewport(0, 0, width, height);
+}
 
 int main(void){
-  printf("Hello word!\n");
-/*
-  //create object 
-  unsigned int objectId = 0;
-  glGenObject(1, &objectId);
-  
-  // bind/assign object to context
-  glBindObject(GL_WINDOW_TARGET, objectId);
 
-  //set options
-*/
+  printf("inicializando GLFW\n");
+  glfwInit();
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+  
+  GLFWwindow* window = glfwCreateWindow(800, 600, "Hello Window!", NULL, NULL);
+  if (window == NULL){
+      printf("Failed to create GLFW window\n");
+      glfwTerminate();
+      return -1;
+  }
+
+  glfwMakeContextCurrent(window);
+  
+  if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)){
+      printf("Failed to initialize GLAD\n");
+      return -1;
+  }
+
+  glViewport(0, 0, 800, 600);
+
+  glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);  
+
+  while(!glfwWindowShouldClose(window)){
+      glfwSwapBuffers(window);
+      glfwPollEvents();    
+  }
+  glfwTerminate();
   return 0;
 }
