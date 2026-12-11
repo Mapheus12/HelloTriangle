@@ -3,6 +3,8 @@ project(HelloTriangle_OpenGL)
 
 add_executable(Hello src/main.c)
 
+target_compile_options(Hello PRIVATE -Wall -Wextra)
+
 add_library(glad STATIC src/glad.c)
 target_include_directories(glad PUBLIC include)
 include(FetchContent)
